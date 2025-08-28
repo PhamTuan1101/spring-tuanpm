@@ -45,11 +45,10 @@ public class AdminController {
     	productService.saveProduct(product);
     	return "redirect:/admin/product";
     }
-    
 
     @GetMapping("/delete/{id}")
     public String deleteProduct(@PathVariable("id") Integer id) {
         productService.deleteProduct(id);
-        return "redirect:/admin/products";
+        return "redirect:/admin/product";
     }
 }

@@ -31,7 +31,7 @@ public class Account {
     private String userRole;
 
     @Column(name = "IS_DELETE")
-    private Boolean isDelete;
+    private Boolean isDelete = false;
 
     @Column(name = "DELETED_AT")
     @Temporal(TemporalType.TIMESTAMP)

@@ -24,9 +24,15 @@ public class ProductController {
     private ProductService productService;
 
     @GetMapping({"", "/"})
-    public String showProductList(Model model) {
-        List<ProductInfo> products = productService.getProductInfos();
+    public String showProductList(@RequestParam(defaultValue = "1") int page,
+    							  @RequestParam(defaultValue = "5") int size,
+    							  Model model) {
+        List<ProductInfo> products = productService.getProductsPage(page, size);
+        long totalProducts = productService.countProducts();
+        int totalPages = (int) Math.ceil((double) totalProducts/size);
         model.addAttribute("products", products);
+        model.addAttribute("currentPage", page);
+        model.addAttribute("totalPages", totalPages);
         return "products/index";
     }
 }

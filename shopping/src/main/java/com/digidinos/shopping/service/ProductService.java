@@ -39,5 +39,13 @@ public class ProductService {
 	public void deleteProduct(Integer id) {
 		productDAO.deleteProduct(id);
 	}
+	public List<ProductInfo> getProductsPage(int page, int size){
+		return productDAO.getProductPage(page, size);
+	}
+	
+	public long countProducts() {
+		return productDAO.countProducts();
+	}
+	
 
 }

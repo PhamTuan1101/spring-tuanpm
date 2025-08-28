@@ -45,6 +45,28 @@
             </div>
         </div>
     </div>
+	<!-- Phân trang -->
+	    <nav>
+	        <ul class="pagination">
+	            <li class="page-item">
+	                <a class="page-link"
+					th:classappend="${currentPage == 1} ? 'disabled'"
+					th:href="@{|/products?page=${currentPage - 1}&size=8|}">«</a>
+	            </li>
+	            <li class="page-item" 
+				th:each="i : ${#numbers.sequence(1, totalPages)}"
+	                th:classappend="${i == currentPage} ? 'active'">
+	                <a class="page-link" 
+					th:href="@{|/products?page=${i}&size=8|}" 
+	                   th:text="${i}">1</a>
+	            </li>
+	            <li class="page-item">
+	                <a class="page-link"
+					th:classappend="${currentPage == totalPages} ? 'disabled'" 
+					th:href="@{|/products?page=${currentPage + 1}&size=8|}">»</a>
+	            </li>
+	        </ul>
+	    </nav>
 </div>
 <th:block th:include="/_footer"></th:block>
 </body>

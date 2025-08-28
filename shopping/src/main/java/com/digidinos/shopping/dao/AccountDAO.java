@@ -16,10 +16,9 @@ public class AccountDAO {
 
 	    public Account findByUser(String userName) {
 	        Session session = sessionFactory.getCurrentSession();
-	        String sql = "FROM Account WHERE userName = :userName AND isDelete = true";
+	        String sql = "FROM Account WHERE userName = :userName AND isDelete = false";
 	        Query<Account> query = session.createQuery(sql, Account.class);
 	        query.setParameter("userName", userName);
 	        return query.uniqueResult();
 	    }
-	   
 }

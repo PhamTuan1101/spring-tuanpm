@@ -1,5 +1,6 @@
 package com.digidinos.shopping.dao;
 
+import java.util.Date;
 import java.util.List;
 
 import org.hibernate.Session;
@@ -31,6 +32,25 @@ public class ProductDAO {
     	Query<ProductInfo> query = session.createQuery(sql, ProductInfo.class);
         return query.getResultList();
     }
+    
+    public List<ProductInfo> getProductPage(int page, int size){
+
+    	Session sesstion = sessionFactory.getCurrentSession();
+    	String sql = "SELECT NEW "+ ProductInfo.class.getName()+" (p.id, p.code, p.image, p.price, p.name)"
+    			+ "FROM Product p ORDER BY p.id DESC";
+    	
+    	Query<ProductInfo> query = sesstion.createQuery(sql, ProductInfo.class);
+    	query.setFirstResult((page - 1) * size);
+    	query.setMaxResults(size);
+    	return query.getResultList();
+    }
+    
+    public long countProducts() {
+    	Session session = sessionFactory.getCurrentSession();
+    	String sql = "SELECT count(p.id) FROM Product p";
+    	Query<Long> query = session.createQuery(sql, Long.class);
+    	return query.getSingleResult();
+    }
 
     public Product getProductById(int id) {
         Session session = sessionFactory.getCurrentSession();
@@ -49,11 +69,11 @@ public class ProductDAO {
         );
     }
 
-
     public void saveProduct(Product product) {
         Session session = sessionFactory.getCurrentSession();
         session.saveOrUpdate(product);
     }
+
 
     public void deleteProduct(Integer id) {
         Session session = sessionFactory.getCurrentSession();
@@ -62,6 +82,5 @@ public class ProductDAO {
             session.delete(p);
         }
     }
-    
     
 }

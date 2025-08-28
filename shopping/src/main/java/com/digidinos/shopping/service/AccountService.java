@@ -8,40 +8,29 @@ import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
-public class AccountService {
+@Transactional
+public class AccountService implements UserDetailsService {
 
-	@Autowired
-	private PasswordEncoder passwordEncoder;
 
 	@Autowired
 	private AccountDAO accountDAO;
 
-    AccountService(PasswordEncoder passwordEncoder) {
-        this.passwordEncoder = passwordEncoder;
-    }
-
-	public Account login(String username, String password) {
+	@Override
+	public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
 		Account account = accountDAO.findByUser(username);
 		if (account == null) {
 			throw new UsernameNotFoundException("User not found: " + username);
 		}
 		if (!account.getActive()) {
-			throw new UsernameNotFoundException("User account is not active: " + username);
+			throw new UsernameNotFoundException("User is not active: " + username);
 		}
-		if (account != null && passwordEncoder.matches(password, account.getEncryptedPassword())) {
-		    return account;
-		} else {
-		    return null;
-		}
+		return User.withUsername(account.getUserName())
+				.password(account.getEncryptedPassword())
+				.roles(account.getUserRole().replace("ROLE_", ""))
+				.build();
 	}
-
-//        return User.withUsername(account.getUserName())
-//                   .password(account.getEncryptedPassword())
-//                   .roles(account.getUserRole().replace("ROLE_", ""))
-//                   .build();
 }

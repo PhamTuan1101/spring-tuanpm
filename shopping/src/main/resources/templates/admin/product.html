@@ -44,7 +44,7 @@
                 <td th:text="${product.isDelete}"></td>
                 <td>
                     <a th:href="@{/admin/product/form(id=${product.id})}" class="btn btn-primary btn-sm">Update</a>
-                    <a th:href="@{/admin/product/delete(id=${product.id})}" class="btn btn-danger btn-sm">Delete</a>
+                    <a th:href="@{/admin/product/delete/{id}(id=${product.id})}"class="btn btn-danger btn-sm">Delete</a>
                 </td>
             </tr>
         </tbody>
