@@ -25,7 +25,7 @@ public class ProductController {
 
     @GetMapping({"", "/"})
     public String showProductList(@RequestParam(defaultValue = "1") int page,
-    							  @RequestParam(defaultValue = "5") int size,
+    							  @RequestParam(defaultValue = "8") int size,
     							  Model model) {
         List<ProductInfo> products = productService.getProductsPage(page, size);
         long totalProducts = productService.countProducts();

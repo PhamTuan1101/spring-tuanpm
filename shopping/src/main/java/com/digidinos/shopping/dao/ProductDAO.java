@@ -20,7 +20,7 @@ public class ProductDAO {
 
     public List<Product> getAllProducts() {
         Session session = sessionFactory.getCurrentSession();
-        String sql = "FROM Product";
+        String sql = "FROM Product p";
         Query<Product> query = session.createQuery(sql, Product.class);
         return query.getResultList();
     }
@@ -34,11 +34,12 @@ public class ProductDAO {
     }
     
     public List<ProductInfo> getProductPage(int page, int size){
-
     	Session sesstion = sessionFactory.getCurrentSession();
-    	String sql = "SELECT NEW "+ ProductInfo.class.getName()+" (p.id, p.code, p.image, p.price, p.name)"
-    			+ "FROM Product p ORDER BY p.id DESC";
-    	
+    	String sql = "SELECT NEW " + ProductInfo.class.getName() +
+                " (p.id, p.code, p.image, p.price, p.name) " +
+                "FROM Product p " +
+                "WHERE p.isDelete = false OR p.isDelete IS NULL " +
+                "ORDER BY p.id DESC";
     	Query<ProductInfo> query = sesstion.createQuery(sql, ProductInfo.class);
     	query.setFirstResult((page - 1) * size);
     	query.setMaxResults(size);
@@ -74,12 +75,13 @@ public class ProductDAO {
         session.saveOrUpdate(product);
     }
 
-
     public void deleteProduct(Integer id) {
         Session session = sessionFactory.getCurrentSession();
         Product p = session.get(Product.class, id);
         if (p != null) {
-            session.delete(p);
+            p.setIsDelete(true);
+            p.setDeletedAt(new Date());
+            session.update(p);
         }
     }
     
